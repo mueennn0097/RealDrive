@@ -416,10 +416,22 @@ class RealDriveSystemsTest {
         assertTrue(wasImpacted)
         assertEquals(0f, afterCrash.missionProgress["m03_clean_precision"] ?: -1f, 0.001f)
 
-        // Check Mission 5 duplicate car payout (since SaveGamePayload pre-owns all cars for testing)
+        // Check Mission 5 duplicate car payout by explicitly owning its reward car (horizon_sedan)
         save = com.example.racing.MissionManager.normalize(
             SaveGamePayload(
                 coins = 20_000,
+                ownedVehicles = listOf(
+                    com.example.vehicles.OwnedVehicleRecord(
+                        vehicleId = "urban_pulse_hatch",
+                        customization = VehicleCustomization(),
+                        fuelLiters = 48f
+                    ),
+                    com.example.vehicles.OwnedVehicleRecord(
+                        vehicleId = "horizon_sedan",
+                        customization = VehicleCustomization(),
+                        fuelLiters = 56f
+                    )
+                ),
                 missionStatuses = mapOf(
                     "m01_first_ignition" to "CLAIMED",
                     "m02_highway_velocity" to "CLAIMED",

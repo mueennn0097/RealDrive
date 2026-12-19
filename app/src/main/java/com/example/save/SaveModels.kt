@@ -118,17 +118,19 @@ data class GameSettings(
 data class SaveGamePayload(
     val schemaVersion: Int = CURRENT_SCHEMA_VERSION,
     val savedAtEpochMs: Long = System.currentTimeMillis(),
-    val playerLevel: Int = 50,
-    val totalXp: Int = 999999,
-    val coins: Int = 9999999,
+    val playerLevel: Int = 1,
+    val totalXp: Int = 0,
+    val coins: Int = 18000,
     val selectedVehicleId: String = "urban_pulse_hatch",
-    val ownedVehicles: List<OwnedVehicleRecord> = VehicleCatalog.allVehicles.map { spec ->
-        OwnedVehicleRecord(
-            vehicleId = spec.id,
-            customization = VehicleCustomization(paintColorHex = spec.defaultColorHex),
-            fuelLiters = spec.fuelCapacityLiters
-        )
-    },
+    val ownedVehicles: List<OwnedVehicleRecord> = listOf(
+        VehicleCatalog.byId("urban_pulse_hatch").let { spec ->
+            OwnedVehicleRecord(
+                vehicleId = spec.id,
+                customization = VehicleCustomization(paintColorHex = spec.defaultColorHex),
+                fuelLiters = spec.fuelCapacityLiters
+            )
+        }
+    ),
     val completedEventIds: Set<String> = emptySet(),
     val personalBestTimesSec: Map<String, Float> = emptyMap(),
     val discoveredRegions: Set<String> = setOf("MEGACITY", "COASTAL_HIGHWAY", "COUNTRYSIDE", "MOTORSPORT_DISTRICT", "MOUNTAIN_REGION", "DESERT"),
@@ -143,7 +145,7 @@ data class SaveGamePayload(
     val activeMissionId: String? = null,
     val stats: PlayerStatsRecord = PlayerStatsRecord(),
     val transactions: List<CoinTransaction> = listOf(
-        CoinTransaction("tx_all_unlocked", "All Cars Unlocked for Testing", 9999999, 9999999)
+        CoinTransaction("tx_init", "Welcome Career Grant", 18000, 18000)
     ),
     val playerX: Float = 0f,
     val playerZ: Float = 28f,
