@@ -1,0 +1,6 @@
+{
+  "name": "RealDrive",
+  "description": "Open-world 3D driving simulator with realistic physics, career racing, 3D garage customization, dynamic weather, and persistent progression.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
